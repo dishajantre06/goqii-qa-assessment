@@ -1,0 +1,47 @@
+﻿TC_ID,Module,Scenario,Test Type,Preconditions,Steps,Expected Result,Priority,Risk,Automation,Status
+TC-001,Join,Join an active challenge,Functional,Logged in; challenge active,Open challenge then tap Join,Status shows Joined; Day 1 visible; participant count +1,P0,High,Phase 1,Not Run
+TC-002,Join,Join an already-joined challenge,Negative,Already joined,Tap Join again or call API,No duplicate enrolment; Already joined message,P0,High,Phase 1,Not Run
+TC-003,Join,Join an ended challenge,Negative,Challenge ended,Open ended challenge,Join disabled with clear message,P1,Medium,Phase 2,Not Run
+TC-004,Join,Join on last allowed day,Boundary,Challenge on Day 30,Tap Join,Allowed or blocked per rule; days remaining shows 1,P2,Medium,Phase 2,Not Run
+TC-005,Join,Join while offline,Negative,No network,Tap Join,Retry or error shown; no false Joined state,P1,Medium,Phase 2,Not Run
+TC-006,Join,Double-tap Join quickly,Edge,Slow network,Tap Join twice fast,Only one enrolment created,P1,High,Phase 1,Not Run
+TC-007,Join,Session expired during join,Negative,Token expired,Tap Join,Redirect to login; join completes after login,P1,Medium,Phase 2,Not Run
+TC-008,Step Sync,Sync steps from GOQii band,Functional,Band paired,Walk then open app and sync,App steps match band within tolerance; last sync time updated,P0,High,Phase 1,Not Run
+TC-009,Step Sync,Sync from Google Fit or Apple Health,Functional,Permission granted,Trigger sync,Steps imported once,P0,High,Phase 1,Not Run
+TC-010,Step Sync,Band and phone both report steps,Edge,Both sources connected,Sync both,No double counting; source priority applied,P0,High,Phase 1,Not Run
+TC-011,Step Sync,Late sync of previous day,Edge,Band offline for 1 day,Sync next morning,Steps credited to correct date; points for that day awarded,P0,High,Phase 1,Not Run
+TC-012,Step Sync,Health permission denied,Negative,Permission revoked,Open challenge,Prompt to re-grant; no crash,P1,Medium,Manual,Not Run
+TC-013,Step Sync,Zero steps,Boundary,No activity,Sync,0 shown; goal incomplete; no points,P2,Low,Phase 2,Not Run
+TC-014,Step Sync,Unrealistic steps (200000 per day),Negative,Tampered data,Send via API,Flagged or capped by anti-cheat; no points until review,P0,High,Phase 1,Not Run
+TC-015,Step Sync,Negative or non-numeric steps,Negative,None,Send -500 and abc via API,Rejected with 400; data unchanged,P1,High,Phase 1,Not Run
+TC-016,Step Sync,Steps across midnight,Edge,Walking 23:50 to 00:10,Sync,Steps split correctly between two days,P1,High,Phase 2,Not Run
+TC-017,Step Sync,Timezone change while travelling,Edge,Change device timezone,Sync,No day lost or counted twice,P1,High,Phase 3,Not Run
+TC-018,Points,Goal reached exactly (10000),Boundary,Daily goal 10000,Sync 10000 steps,Goal complete; points awarded,P0,High,Phase 1,Not Run
+TC-019,Points,One step below goal (9999),Boundary,Daily goal 10000,Sync 9999 steps,Goal not complete; 0 points,P0,High,Phase 1,Not Run
+TC-020,Points,One step above goal (10001),Boundary,Daily goal 10000,Sync 10001 steps,Points awarded once; no extra unless defined,P1,Medium,Phase 1,Not Run
+TC-021,Points,Repeated syncs after goal met,Negative,Goal already met today,Sync 3 more times,Points awarded only once per day,P0,High,Phase 1,Not Run
+TC-022,Points,Steps before join date,Negative,Steps exist before joining,Join then sync,No points for pre-join days,P1,Medium,Phase 2,Not Run
+TC-023,Points,Steps after challenge ends (Day 31),Boundary,Challenge ended,Sync Day 31 steps,No new points; history kept,P1,Medium,Phase 2,Not Run
+TC-024,Points,Complete all 30 days,Functional,Joined Day 1,Meet goal for 30 days,Total points correct; completion badge shown,P1,Medium,Phase 2,Not Run
+TC-025,Leaderboard,Ranking order,Functional,Users with different points,Open leaderboard,Sorted by points desc; own rank highlighted,P0,High,Phase 1,Not Run
+TC-026,Leaderboard,Tie on points,Edge,Two users same points,Open leaderboard,Tie-break rule applied consistently,P1,Medium,Phase 2,Not Run
+TC-027,Leaderboard,Rank refresh after earning points,Functional,None,Earn points then reopen,Rank updates within agreed SLA,P1,Medium,Phase 2,Not Run
+TC-028,Leaderboard,Only one participant,Boundary,Single user joined,Open leaderboard,Shows rank 1; no empty-state errors,P2,Low,Phase 3,Not Run
+TC-029,Leaderboard,Very large leaderboard,Performance,100k participants,Scroll and paginate,Loads under 2s; pagination correct,P1,Medium,Perf suite,Not Run
+TC-030,Leaderboard,Other users private data hidden,Security,None,Inspect leaderboard API,Only display name and avatar; no email or phone,P0,High,Phase 1,Not Run
+TC-031,Rewards,Redeem with enough points,Functional,Balance 500; item 300,Redeem,Order confirmed; balance 200,P0,High,Phase 1,Not Run
+TC-032,Rewards,Redeem with exact balance,Boundary,Balance 300; item 300,Redeem,Success; balance 0,P0,High,Phase 1,Not Run
+TC-033,Rewards,Insufficient points,Negative,Balance 299; item 300,Redeem,Blocked with message; balance unchanged,P0,High,Phase 1,Not Run
+TC-034,Rewards,Double redeem race condition,Edge,Balance for one item only,Redeem from 2 devices at once,Only one order; balance never negative,P0,High,Phase 1,Not Run
+TC-035,Rewards,Out of stock item,Negative,Stock 0,Redeem,Blocked; no points deducted,P1,Medium,Phase 2,Not Run
+TC-036,Rewards,Partner failure after deduction,Edge,Reward partner API down,Redeem,Points rolled back; user informed,P0,High,Phase 1,Not Run
+TC-037,Rewards,Redemption history,Functional,Past redemptions exist,Open history,All redemptions with date and points,P2,Low,Phase 3,Not Run
+TC-038,Share,Share achievement to WhatsApp,Functional,Achievement unlocked,Tap Share,Share sheet opens with correct text; image and link,P1,Low,Manual,Not Run
+TC-039,Share,Open shared link with app installed,Functional,App installed,Tap shared link,Deep link opens challenge in app,P2,Medium,Phase 3,Not Run
+TC-040,Share,Open shared link without app,Edge,App not installed,Tap shared link,Store or web landing page opens,P2,Low,Phase 3,Not Run
+TC-041,Share,Shared card hides health data,Security,None,Share achievement,No weight or health details unless user opts in,P1,High,Phase 2,Not Run
+TC-042,Notifications,Daily reminder and goal-complete push,Functional,Notifications enabled,Wait or complete goal,Correct push at user local time,P2,Medium,Phase 3,Not Run
+TC-043,Cross-cutting,App killed mid-sync,Edge,Sync in progress,Kill app then reopen,No data loss or duplication,P1,High,Phase 2,Not Run
+TC-044,Cross-cutting,Older app version,Regression,Previous build installed,Open challenge,Graceful handling or force-update prompt,P2,Medium,Phase 3,Not Run
+TC-045,Cross-cutting,Screen reader support,Accessibility,TalkBack or VoiceOver on,Navigate challenge screens,All buttons labelled; readable contrast,P2,Medium,Manual,Not Run
+TC-046,Cross-cutting,Challenge launch day load,Performance,Many users join at once,Load test join API,p95 under 1s; no 5xx errors,P1,High,Perf suite,Not Run

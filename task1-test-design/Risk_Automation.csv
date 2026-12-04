@@ -1,0 +1,10 @@
+﻿Area,Why it is risky,Impact,Likelihood,Risk Level,Mitigation,Automate Order
+Points calculation,Wrong or duplicate points break trust and the reward economy,High,High,Critical,API tests on 9999/10000/10001 and once-per-day rule,1
+Join API,Entry point to the whole feature; duplicate enrolments corrupt data,High,Medium,High,API suite (done in Task 2),2
+Rewards redemption,Points behave like money; race conditions cause losses,High,Medium,Critical,Concurrency and rollback API tests,3
+Step sync and dedup,Multiple sources; late syncs; timezones; midnight split,High,High,Critical,API tests with mocked device payloads,4
+Anti-cheat,Fake steps let users top the leaderboard and drain rewards,High,Medium,High,Threshold tests and alerts,5
+Leaderboard accuracy,Visible to all users; errors are public,Medium,Medium,High,API order and tie-break tests,6
+Health data privacy,Sensitive personal data in leaderboard and shares,High,Low,High,Security checks on API responses,7
+End-to-end smoke,Confirms all pieces work together,Medium,Medium,Medium,1 UI flow: join then sync (mocked) then points then leaderboard,8
+Share and notifications,Third-party and OS dependent; low business impact,Low,Medium,Low,Manual exploratory,Later

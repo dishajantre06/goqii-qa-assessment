@@ -1,0 +1,28 @@
+{
+  "name": "goqii-qa-assessment",
+  "version": "1.0.0",
+  "description": "QA assessment.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "report": "playwright show-report",
+    "test:ui:headed": "playwright test --project=ui --headed"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dishajantre06/goqii-qa-assessment.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dishajantre06/goqii-qa-assessment/issues"
+  },
+  "homepage": "https://github.com/dishajantre06/goqii-qa-assessment#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
