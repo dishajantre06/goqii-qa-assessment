@@ -1,7 +1,7 @@
-﻿# Task 1 - Test Design: Regression, Risks, Assumptions
+# Task 1 - Test Design: Regression, Risks, Assumptions
 
 Test cases: TestCases.csv (46 cases). Risk and automation order: Risk_Automation.csv.
-Interactive Google Sheet: <ADD YOUR SHEET LINK HERE>
+Interactive Google Sheet: https://docs.google.com/spreadsheets/d/1UgHlgqa33XnW1gfwNDWraeXDBoLdXH1IATrrj0Jm8Lo/edit?usp=sharing
 
 ## Regression areas
 - Existing step tracking and step history
