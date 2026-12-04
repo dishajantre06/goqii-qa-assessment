@@ -1,6 +1,6 @@
 ﻿# Task 4 - Bug Report (GOQii mobile app)
 
-Device: iPhone <MODEL> | OS: iOS <VERSION> | App version: <VERSION> | Date: 04-Dec-2026
+Device: iPhone <iphone17> | OS: iOS <27.2.1> | App version: <VERSION> | Date: 04-Dec-2026
 Exploration: about 30 minutes, new account. Tabs covered: Home, Profile, Live Activity (Walk), Health permission flow, Arena (Stories / Clips).
 All issues below were observed by me; evidence is from my own screenshots.
 
