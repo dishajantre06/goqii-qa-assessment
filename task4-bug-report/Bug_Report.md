@@ -95,3 +95,5 @@ All issues below were observed by me; evidence is from my own screenshots.
 ## Accessibility observations
 - Grey text on a grey Steps tile has low contrast, and secondary text is small.
 - VoiceOver and Dynamic Type were not tested.
+
+Screenshots of these issues are available on request.
